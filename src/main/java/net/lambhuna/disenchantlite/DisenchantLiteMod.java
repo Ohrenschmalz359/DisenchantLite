@@ -17,6 +17,7 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.item.enchantment.ItemEnchantments;
+import net.minecraft.util.Prediction;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
@@ -100,7 +101,7 @@ public class DisenchantLiteMod implements ModInitializer {
         swordEnchantments.upgrade(enchantmentWrapper.getOrThrow(Enchantments.MENDING), 1);
         sword.set(DataComponents.ENCHANTMENTS, swordEnchantments.toImmutable());
         if (!player.getInventory().add(sword)) {
-            player.drop(sword, false);
+            player.drop(sword, false, Prediction.SERVER_ONLY);
         }
 
         // 2. Create the specific Enchanted Books
@@ -155,7 +156,7 @@ public class DisenchantLiteMod implements ModInitializer {
      */
     private void insertOrDrop(ServerPlayer player, ItemStack item) {
         if (!player.getInventory().add(item)) {
-            player.drop(item, false);
+            player.drop(item, false, Prediction.SERVER_ONLY);
         }
     }
 }
